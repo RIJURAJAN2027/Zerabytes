@@ -189,9 +189,9 @@ em { font-style: normal; font-family: var(--f-hand); font-weight: 700; }
 .card {
   position: relative; background: #fbf8f3; border-radius: 20px; overflow: hidden;
   display: flex; flex-direction: column; box-shadow: 0 1px 0 rgba(0,0,0,.04);
-  transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+  transition: box-shadow .6s var(--ease); /* the lift is done by GSAP (main.js) so it can't fight the reveal */
 }
-.card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -20px rgba(60, 35, 15, .25); }
+.card:hover { box-shadow: 0 30px 50px -20px rgba(60, 35, 15, .25); }
 .card__img { position: relative; aspect-ratio: 4 / 3; background: radial-gradient(60% 60% at 50% 55%, #efe5d6, #f6f1ea 70%); }
 .card__img svg { position: absolute; left: 20%; top: 10%; width: 60%; height: 80%; overflow: visible; transition: transform .7s var(--ease); filter: drop-shadow(0 18px 16px rgba(0,0,0,.16)); }
 .card:hover .card__img svg { transform: translateY(-6px) rotate(-5deg) scale(1.06); }
@@ -324,9 +324,7 @@ em { font-style: normal; font-family: var(--f-hand); font-weight: 700; }
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(18px, 3vw, 40px);
   padding: clamp(22px, 3.2vw, 40px); border-radius: 26px; color: var(--ink);
   background: linear-gradient(120deg, #f6e9d6, #f1d3b8 55%, #e9b892);
-  transition: transform .6s var(--ease);
 }
-.insta__card:hover { transform: translateY(-4px); }
 .insta__avatar { width: clamp(70px, 8vw, 100px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--ink); box-shadow: 0 0 0 3px #f6e9d6, 0 0 0 6px #d6249f; }
 .insta__avatar svg { width: 62%; height: 62%; color: var(--cream); }
 .insta__text { display: flex; flex-direction: column; }
@@ -393,7 +391,7 @@ em { font-style: normal; font-family: var(--f-hand); font-weight: 700; }
   .favs__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 var(--pad) 8px; scroll-padding: 0 var(--pad); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .favs__grid::-webkit-scrollbar { display: none; }
   .card { flex: 0 0 80%; scroll-snap-align: start; }
-  .card:hover { transform: none; box-shadow: none; }
+  .card:hover { box-shadow: none; }
   .favs__dots { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
   .favs__dots i { width: 6px; height: 6px; border-radius: 6px; background: var(--ink); opacity: .2; transition: width .3s, opacity .3s; }
   .favs__dots i.on { width: 20px; opacity: .8; }

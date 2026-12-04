@@ -341,7 +341,12 @@
      REVEALS
      ========================================================= */
   $$(".reveal-lines").forEach((el) => gsap.from($$(":scope > span > span", el), { yPercent: 115, duration: 1.1, stagger: .1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
-  $$("section .label").forEach((el) => gsap.from(el, { opacity: 0, x: -16, duration: .8, scrollTrigger: { trigger: el, start: "top 92%" } }));
+  // labels inside .visit__info are revealed with the rest of that block
+  // (two from-tweens on one element left it at opacity 0)
+  $$("section .label").forEach((el) => {
+    if (el.closest(".visit__info")) return;
+    gsap.from(el, { opacity: 0, x: -16, duration: .8, scrollTrigger: { trigger: el, start: "top 92%" } });
+  });
 
   /* favourites */
   const swash = $("#swashPath"), len = swash.getTotalLength();
@@ -349,6 +354,13 @@
   gsap.to(swash, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: ".favs", start: "top 80%", end: "bottom 40%", scrub: 1 } });
   gsap.from(".card", { y: 90, opacity: 0, duration: 1.1, stagger: .08, ease: "expo.out", scrollTrigger: { trigger: "#favGrid", start: "top 88%" } });
   gsap.from(".card__img svg", { scale: .6, rotate: -14, opacity: 0, duration: 1.2, stagger: .08, ease: "back.out(1.5)", clearProps: "transform", scrollTrigger: { trigger: "#favGrid", start: "top 88%" } });
+  // hover lift on desktop. GSAP owns these transforms: a CSS transform transition on the same
+  // element made the reveal read a half-finished value and left the cards stuck 90px low.
+  if (!isTouch) $$(".card, .insta__card").forEach((el) => {
+    const lift = el.classList.contains("card") ? -6 : -4;
+    el.addEventListener("mouseenter", () => gsap.to(el, { y: lift, duration: .6, ease: "expo.out", overwrite: "auto" }));
+    el.addEventListener("mouseleave", () => gsap.to(el, { y: 0, duration: .6, ease: "expo.out", overwrite: "auto" }));
+  });
 
   /* story */
   gsap.to($$(".w", storyText), { opacity: 1, stagger: .1, ease: "none", scrollTrigger: { trigger: storyText, start: "top 82%", end: "bottom 50%", scrub: true } });
